@@ -588,6 +588,35 @@ void testManyPages()
     std::printf("    1000 pages: first page %lld ms, full search %lld ms\n", first, t.elapsed());
 }
 
+// "Match Case" switched off has to work for every alphabet.
+void testSearch()
+{
+    Client c;
+    CHECK(c.open(fixture("letters.pdf")));
+    int id = 0;
+    const auto count = [&](const QString& what, bool matchCase) {
+        c.hits.clear();
+        c.searchDone = false;
+        c.engine.search(++id, what, matchCase, 0);
+        CHECK(c.wait([&] { return c.searchDone; }));
+        return c.hits.contains(0) ? c.hits[0] : 0;
+    };
+    const auto is = [&](const char* what, int anyCase, int sameCase) {
+        const int any = count(QString::fromUtf8(what), false), same = count(QString::fromUtf8(what), true);
+        if (any != anyCase || same != sameCase)
+            std::printf("    '%s': %d and %d, not %d and %d\n", what, any, same, anyCase, sameCase);
+        CHECK(any == anyCase && same == sameCase);
+    };
+    is("стежка", 3, 1);
+    is("СТЕЖКА", 3, 1);
+    is("été", 3, 1);
+    is("Über", 2, 1);
+    is("needle", 2, 1);
+    is("first second", 1, 1); // over the end of a line
+    is("example", 1, 1);      // divided there
+    is("nowhere", 0, 0);
+}
+
 void testRotation()
 {
     Client c;
@@ -750,7 +779,7 @@ const std::map<std::string, void (*)()> kTests{
     {"save", testSaveInPlace},    {"save_big", testSaveBig},         {"save_locked", testSaveLocked},
     {"save_xref", testSaveXrefStream}, {"save_xfa", testSaveXfa},    {"save_failure", testSaveFailure}, {"not_locked", testFileNotLocked},
     {"password", testPassword},   {"bad_files", testBadFiles},       {"many_pages", testManyPages},
-    {"rotation", testRotation},   {"region", testRegionMatchesPage}, {"heavy", testHeavyPage},
+    {"search", testSearch}, {"rotation", testRotation},   {"region", testRegionMatchesPage}, {"heavy", testHeavyPage},
     {"print", testPrint},         {"kinds", testKinds},              {"idle", testIdle},
     {"cut_short", testFileCutShort}, {"jumps", testJumps},           {"two_sizes", testTwoSizes},     {"long_path", testLongPath}, {"ask_again", testAskAgain},
     {"save_aes", testSaveAes},    {"save_shifted", testSaveShifted}, {"save_xfa_packed", testSaveXfaPacked},

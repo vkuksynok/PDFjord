@@ -18,7 +18,7 @@ namespace {
 // keep what is around the window, not everything that was seen.
 constexpr qint64 kImageBudget = 96ll * 1024 * 1024;
 // On the page, which is white in both themes.
-constexpr QColor kSelection(150, 222, 212), kMatch(255, 236, 130), kCurrentMatch(255, 165, 60);
+constexpr QColor kSelection(150, 222, 212), kMatch(255, 236, 130), kCurrentMatch(120, 200, 255);
 constexpr int kCombo = 4, kList = 5, kText = 6;
 
 int engineModifiers(Qt::KeyboardModifiers m)

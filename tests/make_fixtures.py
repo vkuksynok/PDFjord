@@ -81,6 +81,26 @@ def many_pages(name, count):
     write(name, objects)
 
 
+def letters(name):
+    """Words in several cases, one of them in Cyrillic, a phrase and a word that go on in the next line."""
+    cyrillic = "СтежкаТЕЖКАс"
+    code = lambda word: "".join("%02X" % (65 + cyrillic.index(c)) for c in word).encode()
+    pairs = b"".join(b"<%02X> <%04X>\n" % (65 + i, ord(c)) for i, c in enumerate(cyrillic))
+    cmap = (b"/CIDInit /ProcSet findresource begin 12 dict begin begincmap /CMapName /X def /CMapType 2 def\n"
+            b"1 begincodespacerange <00> <FF> endcodespacerange\n%d beginbfchar\n%sendbfchar\nendcmap end end" % (len(cyrillic), pairs))
+    text = (b"BT /F1 12 Tf 72 740 Td 14 TL (\311t\351 \351t\351 \311T\311 \334ber \374ber) Tj T* (Needle needle first) Tj T* (second, exam-) Tj T* (ple) Tj T* "
+            b"/F2 12 Tf <" + code("Стежка") + b"> Tj T* <" + code("стежка") + b"> Tj T* <" + code("СТЕЖКА") + b"> Tj ET")
+    write(name, [
+        b"<</Type/Catalog/Pages 2 0 R>>",
+        b"<</Type/Pages/Kids[3 0 R]/Count 1>>",
+        b"<</Type/Page/Parent 2 0 R/MediaBox[0 0 612 792]/Contents 4 0 R/Resources<</Font<</F1 5 0 R/F2 6 0 R>>>>>>",
+        stream(text),
+        b"<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>",
+        b"<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding/ToUnicode 7 0 R>>",
+        stream(cmap),
+    ])
+
+
 def heavy(name, paths):
     """One page that takes long to draw, to test cancelling and typing."""
     import random
@@ -170,6 +190,7 @@ def shifted(source, name):
 
 form("form.pdf")
 kinds("kinds.pdf")
+letters("letters.pdf")
 links("links.pdf")
 plain_pages("small_pages.pdf", 12, 400, 120)
 plain_pages("square.pdf", 1, 400, 400, b"0 0 0 rg 20 320 60 60 re f")

@@ -42,6 +42,32 @@ constexpr int kFieldMultiline = 1 << 12;
 constexpr int kAnnotHidden = 1 << 1;
 constexpr int kAnnotNoView = 1 << 5;
 
+// Text as the search compares it. PDFium has a search too, but that one ignores
+// the case of the letters A to Z only.
+struct SearchText {
+    QString text;
+    std::vector<int> index; // of the character each unit comes from
+
+    template <class F>
+    SearchText(int count, F&& character, bool matchCase)
+    {
+        bool joined = false;
+        for (int i = 0; i < count; ++i) {
+            const char32_t c = character(i);
+            if (c == 2 || c == 0xAD || c == 0xFFFE) { // a hyphen that only divides a word at the end of a line
+                joined = true;
+                continue;
+            }
+            const bool space = !c || QChar::isSpace(c);
+            if (space && (joined || text.endsWith(u' ')))
+                continue; // a line break is as good as a space
+            joined = false;
+            text += QChar::fromUcs4(space ? U' ' : matchCase ? c : QChar::toCaseFolded(c));
+            index.resize(text.size(), i);
+        }
+    }
+};
+
 // Calls a PDFium "fill this UTF-16 buffer" function twice: size, then content.
 template <class F>
 QString readUtf16(F&& f)
@@ -1121,14 +1147,16 @@ struct PdfEngine::Impl {
             return true;
         }
         const int index = (searchJob.start + searchJob.done++) % pageCount;
+        const QString what = SearchText(int(searchJob.text.size()), [this](int i) { return char32_t(searchJob.text[i].unicode()); },
+                                        searchJob.matchCase).text;
         std::vector<SearchHit> hits;
         withTextPage(index, [&](FPDF_PAGE p, FPDF_TEXTPAGE t) {
-            FPDF_SCHHANDLE s = FPDFText_FindStart(t, reinterpret_cast<FPDF_WIDESTRING>(searchJob.text.utf16()),
-                                                  searchJob.matchCase ? FPDF_MATCHCASE : 0, 0);
-            while (s && FPDFText_FindNext(s)) {
+            const SearchText page(FPDFText_CountChars(t), [t](int i) { return char32_t(FPDFText_GetUnicode(t, i)); },
+                                  searchJob.matchCase);
+            for (qsizetype at = 0; !what.isEmpty() && (at = page.text.indexOf(what, at)) >= 0; at += what.size()) {
                 SearchHit hit;
-                hit.first = FPDFText_GetSchResultIndex(s);
-                hit.count = FPDFText_GetSchCount(s);
+                hit.first = page.index[at];
+                hit.count = page.index[at + what.size() - 1] - hit.first + 1;
                 const int rects = FPDFText_CountRects(t, hit.first, hit.count);
                 for (int i = 0; i < rects; ++i) {
                     double l, top, r, b;
@@ -1137,8 +1165,6 @@ struct PdfEngine::Impl {
                 }
                 hits.push_back(std::move(hit));
             }
-            if (s)
-                FPDFText_FindClose(s);
         });
         if (!hits.empty())
             post([id, index, hits = std::move(hits)](EngineListener* l) { l->onSearchHits(id, index, hits); });
