@@ -72,8 +72,17 @@ The dialogs of Windows itself (open, save, print) are in the language of Windows
 - Saving appends the changes to a temporary copy, reads that back, and only then replaces the
   original, so a failure never damages it. Existing signatures stay intact.
 
-## Author
+## Author and license
 
-Volodymyr Kuksynok. Copyright (c) 2026 Volodymyr Kuksynok.
+PDFjord, a fast PDF viewer that fills in forms.
+Copyright (C) 2026 Volodymyr Kuksynok
 
-PDFium's license is in `third_party\pdfium\LICENSE`. Qt is used under the LGPL as separate DLLs.
+This program is free software: you can redistribute it and/or modify it under the terms of the
+GNU General Public License, version 3, as published by the Free Software Foundation.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without
+even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+[GNU General Public License](LICENSE) for more details.
+
+PDFium and Qt keep their own licenses: see [third_party/NOTICE.txt](third_party/NOTICE.txt).
+`build.ps1` puts all license texts into `dist`; keep them there when you pass the program on.

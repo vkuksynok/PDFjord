@@ -33,5 +33,12 @@ New-Item -ItemType Directory -Force "$Dist\platforms" | Out-Null
 Copy-Item "$BuildDir\PDFjord.exe", "$PSScriptRoot\third_party\pdfium\bin\pdfium.dll" $Dist -Force
 foreach ($dll in "Qt6Core", "Qt6Gui", "Qt6Widgets") { Copy-Item "$Qt\bin\$dll.dll" $Dist -Force }
 Copy-Item "$Qt\plugins\platforms\qwindows.dll" "$Dist\platforms" -Force
-Copy-Item "$PSScriptRoot\third_party\pdfium\LICENSE" "$Dist\PDFium-LICENSE.txt" -Force
+
+# The licenses ask for their texts to go wherever the program goes.
+$Licenses = "$Dist\licenses"
+New-Item -ItemType Directory -Force "$Licenses\pdfium" | Out-Null
+Copy-Item "$PSScriptRoot\LICENSE" "$Dist\LICENSE.txt" -Force
+Copy-Item "$PSScriptRoot\third_party\NOTICE.txt", "$PSScriptRoot\third_party\qt\LGPL-3.0.txt" $Licenses -Force
+Copy-Item "$PSScriptRoot\third_party\pdfium\licenses\*" "$Licenses\pdfium" -Force
+Copy-Item "$PSScriptRoot\third_party\pdfium\LICENSE" "$Licenses\pdfium\pdfium-binaries.txt" -Force
 Write-Host "Ready: $Dist\PDFjord.exe"

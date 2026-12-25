@@ -1,0 +1,28 @@
+PDFjord uses the work of others, each under its own license.
+
+PDFjord itself
+  Copyright (C) 2026 Volodymyr Kuksynok. GNU General Public License, version 3.
+  Text:   LICENSE (LICENSE.txt next to the program)
+  Source: https://github.com/vkuksynok/PDFjord
+
+Qt 6.12.0
+  Qt6Core.dll, Qt6Gui.dll, Qt6Widgets.dll, platforms\qwindows.dll
+  Copyright (C) The Qt Company Ltd. and other contributors.
+  Used unchanged under the GNU Lesser General Public License, version 3. The files are
+  separate, so you can replace them with your own build of Qt.
+  Text:   LGPL-3.0.txt, which adds to the GNU General Public License named above
+  Source: https://download.qt.io/archive/qt/6.12/6.12.0/single/
+  Code of others inside Qt: https://doc.qt.io/qt-6/licenses-used-in-qt.html
+
+PDFium 162.0.8230.0
+  pdfium.dll
+  Copyright 2014 The PDFium Authors. BSD and Apache 2.0 licenses.
+  Text:   pdfium.txt in the folder with PDFium's licenses; the other files there are for the
+          code of others inside PDFium
+  Source: https://pdfium.googlesource.com/pdfium/
+          revision 2be387ab2df44893ceeafda0a692c20c48bad941
+  Built by https://github.com/bblanchon/pdfium-binaries (MIT license)
+
+  Portions of this software are copyright (C) The FreeType Project (https://freetype.org).
+  All rights reserved.
+  This software is based in part on the work of the Independent JPEG Group.

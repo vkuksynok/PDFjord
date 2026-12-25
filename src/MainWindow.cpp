@@ -503,7 +503,9 @@ void MainWindow::about()
                        tr("<b>%1</b> %2<p>A fast PDF reader that fills in forms.</p>"
                           "<p>Pages are drawn by PDFium (BSD and Apache licenses).<br>"
                           "The interface uses Qt %3 (LGPL v3).</p>"
-                          "<p>Author: %4<br>© 2026 %4</p>")
+                          "<p>Author: %4<br>© 2026 %4</p>"
+                          "<p>Free software under the GNU GPL v3, without any warranty.<br>"
+                          "The license texts are in the folder of the program.</p>")
                            .arg(QStringLiteral(APP_NAME), QStringLiteral(APP_VERSION),
                                 QString::fromLatin1(qVersion()), QStringLiteral(APP_AUTHOR)));
 }

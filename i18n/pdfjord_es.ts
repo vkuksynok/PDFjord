@@ -276,8 +276,8 @@
         <translation>Acerca de %1</translation>
     </message>
     <message>
-        <source>&lt;b&gt;%1&lt;/b&gt; %2&lt;p&gt;A fast PDF reader that fills in forms.&lt;/p&gt;&lt;p&gt;Pages are drawn by PDFium (BSD and Apache licenses).&lt;br&gt;The interface uses Qt %3 (LGPL v3).&lt;/p&gt;&lt;p&gt;Author: %4&lt;br&gt;© 2026 %4&lt;/p&gt;</source>
-        <translation>&lt;b&gt;%1&lt;/b&gt; %2&lt;p&gt;Un lector de PDF rápido que rellena formularios.&lt;/p&gt;&lt;p&gt;PDFium dibuja las páginas (licencias BSD y Apache).&lt;br&gt;La interfaz usa Qt %3 (LGPL v3).&lt;/p&gt;&lt;p&gt;Autor: %4&lt;br&gt;© 2026 %4&lt;/p&gt;</translation>
+        <source>&lt;b&gt;%1&lt;/b&gt; %2&lt;p&gt;A fast PDF reader that fills in forms.&lt;/p&gt;&lt;p&gt;Pages are drawn by PDFium (BSD and Apache licenses).&lt;br&gt;The interface uses Qt %3 (LGPL v3).&lt;/p&gt;&lt;p&gt;Author: %4&lt;br&gt;© 2026 %4&lt;/p&gt;&lt;p&gt;Free software under the GNU GPL v3, without any warranty.&lt;br&gt;The license texts are in the folder of the program.&lt;/p&gt;</source>
+        <translation>&lt;b&gt;%1&lt;/b&gt; %2&lt;p&gt;Un lector de PDF rápido que rellena formularios.&lt;/p&gt;&lt;p&gt;PDFium dibuja las páginas (licencias BSD y Apache).&lt;br&gt;La interfaz usa Qt %3 (LGPL v3).&lt;/p&gt;&lt;p&gt;Autor: %4&lt;br&gt;© 2026 %4&lt;/p&gt;&lt;p&gt;Software libre bajo la GNU GPL v3, sin ninguna garantía.&lt;br&gt;Los textos de las licencias están en la carpeta del programa.&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Drop a PDF here, or press Ctrl+O</source>

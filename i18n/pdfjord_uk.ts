@@ -276,8 +276,8 @@
         <translation>Про %1</translation>
     </message>
     <message>
-        <source>&lt;b&gt;%1&lt;/b&gt; %2&lt;p&gt;A fast PDF reader that fills in forms.&lt;/p&gt;&lt;p&gt;Pages are drawn by PDFium (BSD and Apache licenses).&lt;br&gt;The interface uses Qt %3 (LGPL v3).&lt;/p&gt;&lt;p&gt;Author: %4&lt;br&gt;© 2026 %4&lt;/p&gt;</source>
-        <translation>&lt;b&gt;%1&lt;/b&gt; %2&lt;p&gt;Швидка програма для читання PDF і заповнення форм.&lt;/p&gt;&lt;p&gt;Сторінки малює PDFium (ліцензії BSD та Apache).&lt;br&gt;Інтерфейс побудовано на Qt %3 (LGPL v3).&lt;/p&gt;&lt;p&gt;Автор: %4&lt;br&gt;© 2026 %4&lt;/p&gt;</translation>
+        <source>&lt;b&gt;%1&lt;/b&gt; %2&lt;p&gt;A fast PDF reader that fills in forms.&lt;/p&gt;&lt;p&gt;Pages are drawn by PDFium (BSD and Apache licenses).&lt;br&gt;The interface uses Qt %3 (LGPL v3).&lt;/p&gt;&lt;p&gt;Author: %4&lt;br&gt;© 2026 %4&lt;/p&gt;&lt;p&gt;Free software under the GNU GPL v3, without any warranty.&lt;br&gt;The license texts are in the folder of the program.&lt;/p&gt;</source>
+        <translation>&lt;b&gt;%1&lt;/b&gt; %2&lt;p&gt;Швидка програма для читання PDF і заповнення форм.&lt;/p&gt;&lt;p&gt;Сторінки малює PDFium (ліцензії BSD та Apache).&lt;br&gt;Інтерфейс побудовано на Qt %3 (LGPL v3).&lt;/p&gt;&lt;p&gt;Автор: %4&lt;br&gt;© 2026 %4&lt;/p&gt;&lt;p&gt;Вільна програма за ліцензією GNU GPL v3, без жодних гарантій.&lt;br&gt;Тексти ліцензій лежать у папці програми.&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Drop a PDF here, or press Ctrl+O</source>
