@@ -14,6 +14,8 @@
 #include <QElapsedTimer>
 #include <QFile>
 #include <QInputMethodEvent>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include <QLabel>
 #include <QLineEdit>
 #include <QMenu>
@@ -25,6 +27,7 @@
 #include <QSettings>
 #include <QTest>
 #include <QToolButton>
+#include <QTreeView>
 
 #include <windows.h>
 
@@ -32,6 +35,7 @@
 #include <cstdio>
 #include <map>
 #include <optional>
+#include <ranges>
 
 namespace {
 
@@ -442,6 +446,73 @@ void openAllParts(Window& t)
     part(1, 6); // Find
     part(2, 0); // Bookmarks
     t.settle();
+}
+
+// No test: the pictures for the Microsoft Store, for tools/make_store_screenshots.py.
+void storePictures()
+{
+    const QString to = qEnvironmentVariable("PDFJORD_STORE");
+    if (to.isEmpty())
+        return;
+    const QSizeF page(595.28, 841.89);
+    for (const QString& code : languages() | std::views::keys) {
+        QFile file(g_fixtures + '/' + code + ".json");
+        if (!file.open(QIODevice::ReadOnly)) // another process does this language
+            continue;
+        const QJsonObject words = QJsonDocument::fromJson(file.readAll()).object();
+        const auto picture = [&](int number, const QString& theme, const QString& document, auto&& prepare) {
+            {
+                QSettings s(g_scratch + "/window_test.ini", QSettings::IniFormat);
+                s.setValue("view/language", code);
+                s.setValue("view/theme", theme);
+            }
+            Window t(copyOf(code + document, "picture.pdf"), {1280, 720});
+            CHECK(t.ready());
+            t.w.setWindowFlag(Qt::FramelessWindowHint); // else the screen is too small for it
+            t.w.setGeometry(0, 0, 1280, 720);
+            t.w.show();
+            t.settle();
+            prepare(t);
+            t.settle(600);
+            const QPixmap p = t.w.grab();
+            CHECK(p.size() == QSize(1920, 1080));
+            CHECK(p.save(QStringLiteral("%1/%2_%3.png").arg(to, code).arg(number)));
+        };
+        const auto choose = [](Window& t, const QKeySequence& key) {
+            for (QAction* a : t.w.findChildren<QAction*>()) {
+                if (a->shortcuts().contains(key))
+                    return a->trigger();
+            }
+            CHECK(!"no such command");
+        };
+        const auto scrollTo = [&](Window& t, double y) {
+            t.view->verticalScrollBar()->setValue(int(y * t.view->zoom() * 96 / 72 * t.view->devicePixelRatio()));
+            t.settle();
+        };
+        picture(1, "dark", "_form.pdf", [&](Window& t) {
+            t.click(t.at(100, page.height() - 155, page));
+            t.settle();
+            t.type(words["name"].toString());
+        });
+        picture(2, "light", "_guide.pdf", [&](Window& t) {
+            choose(t, Qt::Key_F4);
+            t.settle();
+            t.w.findChild<QTreeView*>()->expandAll();
+        });
+        picture(3, "dark", "_guide.pdf", [&](Window& t) {
+            choose(t, Qt::CTRL | Qt::Key_F);
+            t.w.findChild<QWidget*>("findbar")->findChild<QLineEdit*>()->setText(words["word"].toString());
+            t.settle(600);
+            scrollTo(t, page.height() + 10);
+        });
+        picture(4, "light", "_form.pdf", [&](Window& t) {
+            scrollTo(t, 262);
+            const double s = t.view->zoom() * 96 / 72;
+            t.click(QPoint(int(100 * s), int((500 - 262) * s)));
+            t.settle();
+            t.type(words["wish"].toString());
+        });
+    }
 }
 
 // A window whose language was changed has to look like one started in that language.
@@ -898,6 +969,7 @@ const std::map<std::string, void (*)()> kTests{
     {"link_text", linkText},
     {"paste_spaces", pasteKeepsSpaces},
     {"clipboard", clipboardText},
+    {"store_pictures", storePictures},
     {"menu_state", menuState},
     {"themes", themes},
     {"languages", languageChoice},

@@ -18,8 +18,9 @@ def gradient(size, top, bottom):
     return column.resize((size, size))
 
 
-def draw(size):
-    """In units of 1/256 of the icon. Small sizes get thicker lines and only the letter."""
+def draw(size, tile=True):
+    """In units of 1/256 of the icon. Small sizes get thicker lines and only the letter.
+    tile=False leaves out the dark ground."""
     k = 8 if size < 100 else 4
     s = size * k / 256
     small = size < 40
@@ -27,9 +28,10 @@ def draw(size):
     mask = lambda: Image.new("L", (size * k, size * k))
     icon = Image.new("RGBA", (size * k, size * k))
 
-    tile = mask()
-    ImageDraw.Draw(tile).rounded_rectangle(px(8, 8, 248, 248), 52 * s, fill=255)
-    icon.paste(gradient(size * k, *NAVY), mask=tile)
+    if tile:
+        ground = mask()
+        ImageDraw.Draw(ground).rounded_rectangle(px(8, 8, 248, 248), 52 * s, fill=255)
+        icon.paste(gradient(size * k, *NAVY), mask=ground)
 
     # The sheet with its folded corner.
     left, top, right, bottom, fold, pen = (44, 34, 212, 222, 56, 20) if small else (56, 42, 200, 214, 46, 9)
@@ -57,13 +59,14 @@ def draw(size):
     return icon.resize((size, size), Image.LANCZOS)
 
 
-images = {n: draw(n) for n in SIZES}
-out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "app.ico")
-images[256].save(out, sizes=[(n, n) for n in SIZES], append_images=list(images.values()))
-if len(sys.argv) > 1:  # a sheet to look at
-    sheet = Image.new("RGB", (900, 270), (120, 120, 120))
-    x = 6
-    for n in reversed(SIZES):
-        sheet.paste(images[n], (x, 6), images[n])
-        x += n + 10
-    sheet.save(sys.argv[1])
+if __name__ == "__main__":
+    images = {n: draw(n) for n in SIZES}
+    out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "app.ico")
+    images[256].save(out, sizes=[(n, n) for n in SIZES], append_images=list(images.values()))
+    if len(sys.argv) > 1:  # a sheet to look at
+        sheet = Image.new("RGB", (900, 270), (120, 120, 120))
+        x = 6
+        for n in reversed(SIZES):
+            sheet.paste(images[n], (x, 6), images[n])
+            x += n + 10
+        sheet.save(sys.argv[1])
