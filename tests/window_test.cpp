@@ -665,7 +665,7 @@ void pasteKeepsSpaces()
     CHECK(t.ready());
     t.clickName();
     CHECK(until([&] { return t.view->fieldFocused(); }));
-    QGuiApplication::clipboard()->setText("A  B\nC\n");
+    Win::setClipboardText(t.w.winId(), "A  B\nC\n"); // Qt can lose it when another program reads at the same time
     t.key(Qt::Key_V, Qt::ControlModifier);
     t.settle();
     const QString now = t.fieldText();

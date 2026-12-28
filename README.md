@@ -48,6 +48,8 @@ to the first page on screen.
 To run on a PC without Visual Studio, copy the whole `dist` folder and install the
 Microsoft Visual C++ Redistributable (x64).
 
+For the Microsoft Store `.\store\build_msix.ps1` makes an MSIX package; see `store\submission.md`.
+
 ## Translations
 
 The texts are in `i18n\pdfjord_*.ts` and end up inside the program. After changing a text in the sources:

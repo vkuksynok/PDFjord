@@ -12,6 +12,17 @@ the names Partner Center uses. The logos and icons come from
 | Screenshots: Desktop, in this order | `screenshots\<language>\1.png` to `4.png` (1920 x 1080) |
 | Icons inside the MSIX package | `package\Assets` |
 
+## The package
+
+1. Reserve the name PDFjord in Partner Center as an MSIX app.
+2. Copy the three values from **Product management → Product identity** into `package\identity.json`:
+
+       { "Name": "Package/Identity/Name", "Publisher": "Package/Identity/Publisher", "PublisherName": "Package/Properties/PublisherDisplayName" }
+
+3. Run `.\store\build_msix.ps1` and upload `dist-store\PDFjord_<version>_x64.msix`. The Store signs it.
+
+For an update raise the version in `CMakeLists.txt` and `src\app.rc` first.
+
 ## The same in every language
 
 - **Product name:** PDFjord

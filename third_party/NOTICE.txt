@@ -26,3 +26,8 @@ PDFium 162.0.8230.0
   Portions of this software are copyright (C) The FreeType Project (https://freetype.org).
   All rights reserved.
   This software is based in part on the work of the Independent JPEG Group.
+
+Microsoft Visual C++ runtime
+  msvcp140.dll, msvcp140_1.dll, msvcp140_2.dll, vcruntime140.dll, vcruntime140_1.dll
+  Only in the package for the Microsoft Store. Copyright (C) Microsoft Corporation, passed on
+  unchanged as the license of Visual Studio allows.
