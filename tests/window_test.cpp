@@ -698,6 +698,24 @@ void clipboardText()
     CHECK(Win::clipboardText(w.winId()).isEmpty());
 }
 
+// The program's own icon stands next to its name and author, large and sharp.
+void aboutBox()
+{
+    Window t(copyOf("form.pdf", "about.pdf"));
+    CHECK(t.ready());
+    bool seen = false;
+    QTimer::singleShot(300, [&] {
+        auto* box = qobject_cast<QMessageBox*>(QApplication::activeModalWidget());
+        seen = box && box->text().contains(APP_AUTHOR) && box->iconPixmap().deviceIndependentSize() == QSizeF(128, 128);
+        if (box && qEnvironmentVariableIsSet("PDFJORD_PICTURES"))
+            box->grab().save(qEnvironmentVariable("PDFJORD_PICTURES") + "/about.png");
+        if (box)
+            box->button(QMessageBox::Ok)->click();
+    });
+    menuNamed(t.w, "&Help")->actions().last()->trigger();
+    CHECK(seen);
+}
+
 void altIsNotText()
 {
     Window t(copyOf("form.pdf", "alt.pdf"));
@@ -968,6 +986,7 @@ const std::map<std::string, void (*)()> kTests{
     {"rotate_during_search", rotateDuringSearch},
     {"link_text", linkText},
     {"paste_spaces", pasteKeepsSpaces},
+    {"about", aboutBox},
     {"clipboard", clipboardText},
     {"store_pictures", storePictures},
     {"menu_state", menuState},

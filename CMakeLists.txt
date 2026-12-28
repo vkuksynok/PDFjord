@@ -37,7 +37,7 @@ target_link_libraries(engine PUBLIC Qt6::Gui pdfium gdi32 user32)
 
 add_library(ui STATIC src/MainWindow.cpp src/MainWindow.h src/PdfView.cpp src/PdfView.h
   src/Icons.cpp src/Icons.h src/Theme.cpp src/Theme.h src/Language.cpp src/Language.h src/Shell.cpp src/Shell.h)
-target_link_libraries(ui PUBLIC engine Qt6::Widgets comdlg32 winspool shell32 advapi32 ole32)
+target_link_libraries(ui PUBLIC engine Qt6::Widgets comdlg32 winspool ole32)
 # After changing texts: cmake --build build/release --target update_translations
 qt_add_translations(ui TS_FILE_BASE pdfjord TS_FILE_DIR i18n RESOURCE_PREFIX i18n
   SOURCE_TARGETS ui engine LUPDATE_OPTIONS -no-obsolete -locations none
@@ -54,6 +54,6 @@ target_link_libraries(engine_test PRIVATE engine)
 # The window without a screen: Qt's "offscreen" platform, real engine.
 find_package(Qt6 QUIET COMPONENTS Test)
 if(TARGET Qt6::Test)
-  add_executable(window_test EXCLUDE_FROM_ALL tests/window_test.cpp)
+  add_executable(window_test EXCLUDE_FROM_ALL tests/window_test.cpp src/app.rc)
   target_link_libraries(window_test PRIVATE ui Qt6::Test)
 endif()

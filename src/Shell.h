@@ -1,4 +1,5 @@
 #pragma once
+#include <QPixmap>
 #include <QString>
 #include <QWidget>
 
@@ -28,9 +29,8 @@ struct PrintChoice {
 // Nothing when the user cancels, or when printing is impossible: see `error`.
 std::optional<PrintChoice> choosePrinter(WId owner, int pageCount, int currentPage, QString* error);
 
-// Lists PDFjord among the programs that can open PDF files (current user
-// only) and opens the Windows page where the default is chosen.
-bool registerAsPdfViewer();
+// The icon of the program file, `size` large on a screen with this pixel ratio.
+QPixmap appIcon(int size, qreal ratio);
 
 // Startup timing, written to the file named by PDFJORD_TRACE.
 void traceMark(const char* name);

@@ -202,13 +202,6 @@ void MainWindow::buildMenus()
     file->addSeparator();
     m_printAction = add(file, QT_TR_NOOP("&Print…"), {QKeySequence("Ctrl+P")}, [this] { print(); });
     file->addSeparator();
-    add(file, QT_TR_NOOP("&Make %1 the Default PDF Viewer…"), {}, [this] {
-        if (Win::registerAsPdfViewer())
-            message(tr("In the Windows settings, choose %1 for .pdf files").arg(QStringLiteral(APP_NAME)), 10000);
-        else
-            QMessageBox::warning(this, QStringLiteral(APP_NAME), tr("Windows did not accept the registration."));
-    });
-    file->addSeparator();
     add(file, QT_TR_NOOP("&Close"), {QKeySequence("Ctrl+W"), QKeySequence("Ctrl+Q")}, [this] { close(); });
 
     QMenu* edit = menu(QT_TR_NOOP("&Edit"));
@@ -499,15 +492,18 @@ void MainWindow::popUp(QMenu& menu, QWidget* above)
 
 void MainWindow::about()
 {
-    QMessageBox::about(this, tr("About %1").arg(QStringLiteral(APP_NAME)),
-                       tr("<b>%1</b> %2<p>A fast PDF reader that fills in forms.</p>"
-                          "<p>Pages are drawn by PDFium (BSD and Apache licenses).<br>"
-                          "The interface uses Qt %3 (LGPL v3).</p>"
-                          "<p>Author: %4<br>© 2026 %4</p>"
-                          "<p>Free software under the GNU GPL v3, without any warranty.<br>"
-                          "The license texts are in the folder of the program.</p>")
-                           .arg(QStringLiteral(APP_NAME), QStringLiteral(APP_VERSION),
-                                QString::fromLatin1(qVersion()), QStringLiteral(APP_AUTHOR)));
+    QMessageBox box(QMessageBox::NoIcon, tr("About %1").arg(QStringLiteral(APP_NAME)),
+                    tr("<b>%1</b> %2<p>A fast PDF reader that fills in forms.</p>"
+                       "<p>Pages are drawn by PDFium (BSD and Apache licenses).<br>"
+                       "The interface uses Qt %3 (LGPL v3).</p>"
+                       "<p>Author: %4<br>© 2026 %4</p>"
+                       "<p>Free software under the GNU GPL v3, without any warranty.<br>"
+                       "The license texts are in the folder of the program.</p>")
+                        .arg(QStringLiteral(APP_NAME), QStringLiteral(APP_VERSION),
+                             QString::fromLatin1(qVersion()), QStringLiteral(APP_AUTHOR)),
+                    QMessageBox::Ok, this);
+    box.setIconPixmap(Win::appIcon(128, devicePixelRatioF()));
+    box.exec();
 }
 
 void MainWindow::message(const QString& text, int ms, MessageKind kind)

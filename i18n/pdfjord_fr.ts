@@ -44,18 +44,6 @@
         <translation>&amp;Imprimer…</translation>
     </message>
     <message>
-        <source>&amp;Make %1 the Default PDF Viewer…</source>
-        <translation>&amp;Définir %1 comme lecteur PDF par défaut…</translation>
-    </message>
-    <message>
-        <source>In the Windows settings, choose %1 for .pdf files</source>
-        <translation>Dans les paramètres de Windows, choisissez %1 pour les fichiers .pdf</translation>
-    </message>
-    <message>
-        <source>Windows did not accept the registration.</source>
-        <translation>Windows n’a pas accepté l’enregistrement.</translation>
-    </message>
-    <message>
         <source>&amp;Close</source>
         <translation>&amp;Fermer</translation>
     </message>
@@ -574,14 +562,6 @@ Vos modifications sont toujours dans cette fenêtre.</translation>
     <message>
         <source>Windows cannot show the print dialog. Is a printer installed?</source>
         <translation>Windows ne peut pas afficher la boîte de dialogue d’impression. Une imprimante est-elle installée&#xa0;?</translation>
-    </message>
-    <message>
-        <source>PDF Document</source>
-        <translation>Document PDF</translation>
-    </message>
-    <message>
-        <source>Fast PDF viewer with fillable forms</source>
-        <translation>Lecteur PDF rapide avec formulaires à remplir</translation>
     </message>
 </context>
 </TS>

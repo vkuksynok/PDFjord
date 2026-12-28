@@ -44,18 +44,6 @@
         <translation>&amp;Друк…</translation>
     </message>
     <message>
-        <source>&amp;Make %1 the Default PDF Viewer…</source>
-        <translation>Зробити %1 &amp;типовою програмою для PDF…</translation>
-    </message>
-    <message>
-        <source>In the Windows settings, choose %1 for .pdf files</source>
-        <translation>У параметрах Windows виберіть %1 для файлів .pdf</translation>
-    </message>
-    <message>
-        <source>Windows did not accept the registration.</source>
-        <translation>Windows не прийняла реєстрацію.</translation>
-    </message>
-    <message>
         <source>&amp;Close</source>
         <translation>З&amp;акрити</translation>
     </message>
@@ -574,14 +562,6 @@ Your changes are still open in this window.</source>
     <message>
         <source>Windows cannot show the print dialog. Is a printer installed?</source>
         <translation>Windows не може показати вікно друку. Чи встановлено принтер?</translation>
-    </message>
-    <message>
-        <source>PDF Document</source>
-        <translation>Документ PDF</translation>
-    </message>
-    <message>
-        <source>Fast PDF viewer with fillable forms</source>
-        <translation>Швидка програма для перегляду PDF і заповнення форм</translation>
     </message>
 </context>
 </TS>

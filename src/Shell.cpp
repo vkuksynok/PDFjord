@@ -14,8 +14,6 @@
 #include <objbase.h>
 
 #include <commdlg.h>
-#include <shellapi.h>
-#include <shlobj_core.h>
 
 #include <cstdio>
 
@@ -52,13 +50,6 @@ Search enumerate(HANDLE wanted)
         },
         reinterpret_cast<LPARAM>(&s));
     return s;
-}
-
-bool setKey(const std::wstring& key, const wchar_t* name, const std::wstring& value)
-{
-    return RegSetKeyValueW(HKEY_CURRENT_USER, key.c_str(), name, REG_SZ, value.c_str(),
-                           DWORD((value.size() + 1) * sizeof(wchar_t)))
-        == ERROR_SUCCESS;
 }
 
 std::vector<std::pair<const char*, double>> g_marks;
@@ -200,24 +191,16 @@ std::optional<Win::PrintChoice> Win::choosePrinter(WId owner, int pageCount, int
     return choice;
 }
 
-bool Win::registerAsPdfViewer()
+QPixmap Win::appIcon(int size, qreal ratio)
 {
-    const std::wstring exe = QDir::toNativeSeparators(QCoreApplication::applicationFilePath()).toStdWString();
-    const std::wstring type = L"Software\\Classes\\PDFjord.Document";
-    const std::wstring caps = L"Software\\PDFjord\\Capabilities";
-    const auto text = [](const char* s) { return QCoreApplication::translate("Win", s).toStdWString(); };
-    const bool ok = setKey(type, nullptr, text(QT_TRANSLATE_NOOP("Win", "PDF Document")))
-        && setKey(type + L"\\DefaultIcon", nullptr, exe + L",0")
-        && setKey(type + L"\\shell\\open\\command", nullptr, L"\"" + exe + L"\" \"%1\"")
-        && setKey(L"Software\\Classes\\.pdf\\OpenWithProgids", L"PDFjord.Document", L"")
-        && setKey(caps, L"ApplicationName", L"PDFjord")
-        && setKey(caps, L"ApplicationDescription", text(QT_TRANSLATE_NOOP("Win", "Fast PDF viewer with fillable forms")))
-        && setKey(caps + L"\\FileAssociations", L".pdf", L"PDFjord.Document")
-        && setKey(L"Software\\RegisteredApplications", L"PDFjord", caps);
-    SHChangeNotify(SHCNE_ASSOCCHANGED, SHCNF_IDLIST, nullptr, nullptr);
-    if (ok)
-        ShellExecuteW(nullptr, L"open", L"ms-settings:defaultapps", nullptr, nullptr, SW_SHOWNORMAL);
-    return ok;
+    const int px = qRound(size * ratio);
+    const HICON icon = HICON(LoadImageW(GetModuleHandleW(nullptr), L"IDI_ICON1", IMAGE_ICON, 256, 256, 0));
+    if (!icon)
+        return {};
+    QPixmap p = QPixmap::fromImage(QImage::fromHICON(icon).scaled(px, px, Qt::KeepAspectRatio, Qt::SmoothTransformation));
+    DestroyIcon(icon);
+    p.setDevicePixelRatio(ratio);
+    return p;
 }
 
 bool Win::traceEnabled()

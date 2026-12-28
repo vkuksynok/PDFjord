@@ -4,7 +4,8 @@ A PDF viewer for Windows that opens fast and fills in PDF forms. C++20, Qt 6 and
 [PDFium](https://pdfium.googlesource.com/pdfium/), the PDF engine used by Chrome.
 
 Run `dist\PDFjord.exe`, drop a PDF on the window, or pass file names on the command line.
-To open PDFs with a double click, choose **File → Make PDFjord the Default PDF Viewer…**
+To open PDFs with a double click, right-click one, choose **Open with → Choose another app**, and pick
+`PDFjord.exe` there with "Always use this app".
 
 - Every document is its own window and its own process. Nothing from the last session is reopened.
 - Opening a file that is already open brings its window forward.
