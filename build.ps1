@@ -29,10 +29,14 @@ cmake --build $BuildDir --target $targets
 if ($LASTEXITCODE) { throw "build failed" }
 
 # Only the files the app really uses: fewer files means a faster cold start.
-New-Item -ItemType Directory -Force "$Dist\platforms" | Out-Null
-Copy-Item "$BuildDir\PDFjord.exe", "$PSScriptRoot\third_party\pdfium\bin\pdfium.dll" $Dist -Force
-foreach ($dll in "Qt6Core", "Qt6Gui", "Qt6Widgets") { Copy-Item "$Qt\bin\$dll.dll" $Dist -Force }
-Copy-Item "$Qt\plugins\platforms\qwindows.dll" "$Dist\platforms" -Force
+# They go into the build folder as well, so that the program starts from there too.
+foreach ($folder in $Dist, $BuildDir) {
+    New-Item -ItemType Directory -Force "$folder\platforms" | Out-Null
+    Copy-Item "$PSScriptRoot\third_party\pdfium\bin\pdfium.dll" $folder -Force
+    foreach ($dll in "Qt6Core", "Qt6Gui", "Qt6Widgets") { Copy-Item "$Qt\bin\$dll.dll" $folder -Force }
+    Copy-Item "$Qt\plugins\platforms\qwindows.dll" "$folder\platforms" -Force
+}
+Copy-Item "$BuildDir\PDFjord.exe" $Dist -Force
 
 # The licenses ask for their texts to go wherever the program goes.
 $Licenses = "$Dist\licenses"
