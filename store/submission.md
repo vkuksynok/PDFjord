@@ -1,12 +1,13 @@
 # Microsoft Store submission
 
 What to enter in Partner Center. The texts for each language are in `listing`; each file has the fields under
-the names Partner Center uses. The logos and icons come from
+the names Partner Center uses. The fields take plain text: every product feature and every search term goes into
+a field of its own, without the bullet. The logos and icons come from
 `python tools\make_store_images.py`, the screenshots from `python tools\make_store_screenshots.py`.
 
 | Partner Center | Where it is |
 |---|---|
-| Store listing: English (United States), German (Germany), Spanish (Spain), French (France), Portuguese (Brazil), Ukrainian (Ukraine) | `listing\en-us.txt`, `de-de.txt`, `es-es.txt`, `fr-fr.txt`, `pt-br.txt`, `uk-ua.txt` |
+| Store listing: English (United States), German (Germany), Spanish (Spain), French (France), Portuguese (Brazil), Ukrainian (Ukraine) | `listing\en-us.md`, `de-de.md`, `es-es.md`, `fr-fr.md`, `pt-br.md`, `uk-ua.md` |
 | Store logos: 1:1 App tile icon | `logos\app-tile-300x300.png` |
 | Store logos: 1:1 box art, 2:3 poster art (meant for games, optional for apps) | `logos\box-art-2160x2160.png`, `logos\poster-1440x2160.png` |
 | Screenshots: Desktop, in this order | `screenshots\<language>\1.png` to `4.png` (1920 x 1080) |
